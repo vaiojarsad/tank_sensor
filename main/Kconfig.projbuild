@@ -1,0 +1,33 @@
+menu "Tank sensor"
+    config TANK_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Nombre de la red a la que se conecta la ESP32-C3 antes del POST.
+
+    config TANK_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+        help
+            Clave de la red. Dejar vacía únicamente para una red abierta.
+
+    config TANK_ENDPOINT_URL
+        string "REST endpoint URL (http:// or https://)"
+        default ""
+        help
+            URL completa que recibe un POST JSON con la distancia en mm.
+
+    config TANK_DEVICE_ID
+        string "Device identifier"
+        default "tank-c3"
+        help
+            Identificador enviado en el campo device_id del JSON.
+
+    config TANK_RANGE_CYCLES
+        int "Triggered range cycles per wakeup"
+        range 1 10
+        default 5
+        help
+            El filtro del MB7851 puede necesitar cinco ciclos para seguir
+            un cambio brusco de objetivo. Se publica solo el último.
+endmenu
